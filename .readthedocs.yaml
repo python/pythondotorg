@@ -10,6 +10,6 @@ build:
     python: "3.14"
 
   commands:
-    - curl --fail --silent --show-error --location https://astral.sh/uv/0.12.17/install.sh --output /tmp/uv-installer.sh
+    - curl --fail --silent --show-error --location https://astral.sh/uv/0.13.10/install.sh --output /tmp/uv-installer.sh
     - env UV_INSTALL_DIR="$HOME/.local/bin" UV_NO_MODIFY_PATH=1 sh /tmp/uv-installer.sh
     - PATH="$HOME/.local/bin:$PATH" make docs DOCS_BUILDDIR="$READTHEDOCS_OUTPUT"
