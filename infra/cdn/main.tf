@@ -107,6 +107,12 @@ resource "fastly_service_vcl" "python_org" {
     type      = "REQUEST"
   }
   condition {
+    name      = "Robots"
+    priority  = 10
+    statement = "req.url.path ~ \"^/robots\\.txt$\""
+    type      = "REQUEST"
+  }
+  condition {
     name      = "Is Download"
     priority  = 10
     statement = "req.url ~ \"^/ftp/\""
@@ -265,6 +271,23 @@ resource "fastly_service_vcl" "python_org" {
     priority          = 10
     request_condition = "Homepage"
     source            = "req.url.path"
+    type              = "request"
+  }
+  header {
+    action            = "set"
+    destination       = "url"
+    name              = "Strip Robots Query String"
+    priority          = 10
+    request_condition = "Robots"
+    source            = "req.url.path"
+    type              = "request"
+  }
+  header {
+    action            = "delete"
+    destination       = "http.Cookie"
+    name              = "Remove Robots Cookies"
+    priority          = 10
+    request_condition = "Robots"
     type              = "request"
   }
 
