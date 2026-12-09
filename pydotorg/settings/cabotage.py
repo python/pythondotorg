@@ -4,6 +4,7 @@ import sentry_sdk
 from decouple import Csv
 from sentry_sdk.integrations.django import DjangoIntegration
 
+from pydotorg.sentry import before_send_transaction, traces_sampler
 from pydotorg.settings.base import *
 
 DEBUG = TEMPLATE_DEBUG = False
@@ -73,7 +74,9 @@ sentry_sdk.init(
     integrations=[DjangoIntegration()],
     release=config("SOURCE_COMMIT"),
     send_default_pii=True,
+    traces_sampler=traces_sampler,
     traces_sample_rate=0.1,
+    before_send_transaction=before_send_transaction,
     profiles_sample_rate=0.1,
 )
 
