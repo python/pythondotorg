@@ -6,7 +6,7 @@ from rest_framework.authentication import TokenAuthentication
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from tastypie import fields
-from tastypie.constants import ALL, ALL_WITH_RELATIONS
+from tastypie.constants import ALL_WITH_RELATIONS
 from tastypie.exceptions import BadRequest
 from tastypie.validation import Validation
 
@@ -89,7 +89,7 @@ class ReleaseResource(GenericResource):
                 "exact",
                 "startswith",
             ),
-            "release_date": (ALL,),
+            "release_date": ("exact", "gt", "gte", "lt", "lte"),
         }
         abstract = False
 
@@ -164,14 +164,14 @@ class ReleaseViewSet(BaseAPIViewSet):
     serializer_class = ReleaseSerializer
     authentication_classes = (TokenAuthentication,)
     permission_classes = (IsStaffOrReadOnly,)
-    filterset_fields = (
-        "name",
-        "slug",
-        "is_published",
-        "pre_release",
-        "version",
-        "release_date",
-    )
+    filterset_fields = {
+        "name": ("exact",),
+        "slug": ("exact",),
+        "is_published": ("exact",),
+        "pre_release": ("exact",),
+        "version": ("exact",),
+        "release_date": ("exact", "gt", "gte", "lt", "lte"),
+    }
 
 
 class ReleaseFileFilter(BaseFilterSet):
