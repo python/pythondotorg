@@ -52,6 +52,16 @@ class ViewsTests(TestCase):
                     fetch_redirect_response=False,
                 )
 
+    def test_board_history_redirect(self):
+        """Test that the old board history page redirects to the current board page."""
+        response = self.client.get("/psf/records/board/history/")
+        self.assertRedirects(
+            response,
+            "/psf/board/",
+            status_code=301,
+            fetch_redirect_response=False,
+        )
+
     def test_security_txt(self):
         response = self.client.get("/.well-known/security.txt")
         self.assertEqual(response.status_code, 200)

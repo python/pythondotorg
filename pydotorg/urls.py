@@ -50,6 +50,10 @@ urlpatterns = [
         "psf/forms/sponsor-application/",
         RedirectView.as_view(pattern_name="new_sponsorship_application", permanent=True),
     ),
+    path(
+        "psf/records/board/history/",
+        RedirectView.as_view(url="/psf/board/", permanent=True),
+    ),
     path("psf-landing/", TemplateView.as_view(template_name="psf/index.html"), name="psf-landing"),
     path("psf/sponsors/", TemplateView.as_view(template_name="psf/sponsors-list.html"), name="psf-sponsors"),
     path("docs-landing/", TemplateView.as_view(template_name="docs/index.html"), name="docs-landing"),
