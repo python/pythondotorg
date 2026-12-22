@@ -379,6 +379,32 @@ class BaseDownloadApiViewsTest(BaseDownloadTests, BaseAPITestCase):
         response = self.client.get(url)
         self.assertEqual(response.status_code, 404)
 
+    def test_filter_release_by_date(self):
+        earlier = self.python_3_10_18
+        later = self.python_3
+        cases = (
+            ({"release_date": earlier.release_date.isoformat()}, [earlier.slug]),
+            (
+                {
+                    "release_date__gte": earlier.release_date.isoformat(),
+                    "release_date__lte": later.release_date.isoformat(),
+                },
+                [earlier.slug, later.slug],
+            ),
+            (
+                {
+                    "release_date__gt": self.python_3_8_20.release_date.isoformat(),
+                    "release_date__lt": later.release_date.isoformat(),
+                },
+                [earlier.slug],
+            ),
+        )
+        for filters, expected in cases:
+            with self.subTest(filters=filters):
+                response = self.client.get(self.create_url("release", filters=filters))
+                self.assertEqual(response.status_code, 200)
+                self.assertCountEqual([release["slug"] for release in self.get_json(response)], expected)
+
     def test_filter_release(self):
         response = self.client.get(self.create_url("release", filters={"pre_release": True}))
         self.assertEqual(response.status_code, 200)
