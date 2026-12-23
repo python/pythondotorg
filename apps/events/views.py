@@ -5,7 +5,7 @@ import datetime
 
 from django.contrib import messages
 from django.core.mail import BadHeaderError
-from django.db.models import QuerySet
+from django.db.models import Prefetch, QuerySet
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.utils import timezone
@@ -97,7 +97,8 @@ class EventDetail(DetailView):
 
     def get_queryset(self):
         """Return events with related data prefetched."""
-        return super().get_queryset().with_related()
+        venue_events = Prefetch("venue__events", queryset=Event.objects.select_related("calendar"))
+        return super().get_queryset().with_related().select_related("venue__calendar").prefetch_related(venue_events)
 
     def get_context_data(self, **kwargs):
         """Add 7/30/90/365-day date windows for the next occurrence."""
