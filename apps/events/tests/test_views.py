@@ -350,3 +350,24 @@ class EventHomepageQueryCountTests(TestCase):
         )
 
         self.assertLessEqual(self._homepage_query_count(), before)
+
+
+class EventDetailQueryCountTests(TestCase):
+    def test_query_count_does_not_grow_with_the_number_of_events_at_the_venue(self):
+        calendar = Calendar.objects.create(slug="venue-calendar")
+        other_calendar = Calendar.objects.create(slug="other-calendar")
+        venue = EventLocation.objects.create(calendar=calendar, name="Online")
+        url = Event.objects.create(title="Viewed", calendar=calendar, venue=venue).get_absolute_url()
+
+        self.client.get(url)  # warm the cache
+        with CaptureQueriesContext(connection) as before:
+            self.client.get(url)
+        extra = Event.objects.bulk_create(
+            [Event(title=f"Extra {index}", calendar=other_calendar, venue=venue) for index in range(20)]
+        )
+        with CaptureQueriesContext(connection) as after:
+            response = self.client.get(url)
+
+        self.assertLessEqual(len(after), len(before))
+        self.assertContains(response, extra[0].get_absolute_url())
+        self.assertNotContains(response, f"/events/{calendar.slug}/{extra[0].pk}/")
