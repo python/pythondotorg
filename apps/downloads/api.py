@@ -157,6 +157,21 @@ class OSViewSet(viewsets.ModelViewSet):
     filterset_fields = ("name", "slug")
 
 
+
+
+class ReleaseFilter(BaseFilterSet):
+    class Meta:
+        model = Release
+        fields = {
+            "name" : ["exact"],
+            "slug" : ["exact"],
+            "is_published" : ["exact"],
+            "pre_release" : ["exact"],
+            "version" : ["exact"],
+            "release_date" : ["exact"],
+        }
+
+
 class ReleaseViewSet(BaseAPIViewSet):
     """DRF viewset for CRUD operations on releases."""
 
@@ -164,14 +179,8 @@ class ReleaseViewSet(BaseAPIViewSet):
     serializer_class = ReleaseSerializer
     authentication_classes = (TokenAuthentication,)
     permission_classes = (IsStaffOrReadOnly,)
-    filterset_fields = (
-        "name",
-        "slug",
-        "is_published",
-        "pre_release",
-        "version",
-        "release_date",
-    )
+    filterset_class = ReleaseFilter
+
 
 
 class ReleaseFileFilter(BaseFilterSet):

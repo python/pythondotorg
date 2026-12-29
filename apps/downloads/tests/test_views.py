@@ -796,6 +796,97 @@ class DownloadApiV2ViewsTest(BaseDownloadApiViewsTest, BaseDownloadTests, APITes
         response = self.client.get(url)
         self.assertEqual(response.status_code, 429)
 
+# Verify that unknown release filters return HTTP 400.
+    def test_release_unknown_filter(self):
+         response = self.client.get(
+        "/api/v2/downloads/release/",
+        {"nonexistent_filter": "1"},
+    )
+
+         self.assertEqual(response.status_code, 400)
+
+
+
+
+
+# Verify that unsupported release date lookups return HTTP 400.
+    def test_release_unsupported_lookup(self):
+     response = self.client.get(
+        "/api/v2/downloads/release/",
+        {"release_date__gte": "2026-11-01"},
+    )
+     self.assertEqual(response.status_code, 400)
+
+
+
+
+
+
+
+
+
+
+# Verify that the release endpoint accepts the JSON format parameter.
+    def test_release_format_json(self):
+     response = self.client.get(
+        "/api/v2/downloads/release/",
+        {"format": "json"},
+    )
+
+     self.assertEqual(response.status_code, 200)
+
+
+
+
+# Verify that unknown release file filters return HTTP 400.
+    def test_release_file_unknown_filter(self):
+     response = self.client.get(
+        "/api/v2/downloads/release_file/",
+        {"bogus": "1"},
+    )
+
+     self.assertEqual(response.status_code, 400)
+
+
+
+
+# Verify that the release file endpoint accepts the JSON format parameter.
+    def test_release_file_format_json(self):
+     response = self.client.get(
+        "/api/v2/downloads/release_file/",
+        {"format": "json"},
+    )
+
+     self.assertEqual(response.status_code, 200)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     @override_settings(CACHES=TEST_CACHES)
     @mock.patch(
         "rest_framework.throttling.SimpleRateThrottle.THROTTLE_RATES",
