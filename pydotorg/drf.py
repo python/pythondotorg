@@ -8,7 +8,7 @@ from django.db.models.constants import LOOKUP_SEP
 from django_filters import rest_framework as filters
 from rest_framework import serializers, viewsets
 from rest_framework.permissions import SAFE_METHODS, IsAuthenticatedOrReadOnly
-
+from rest_framework.settings import api_settings
 
 class IsStaffOrReadOnly(IsAuthenticatedOrReadOnly):
     """Allow read access to anyone, write access only to staff users."""
@@ -50,7 +50,7 @@ class BaseFilterSet(filters.FilterSet):
     def qs(self):
         """Return the filtered queryset, raising errors for invalid filter params."""
         errors = []
-        for param in set(self.data) - set(self.filters):
+        for param in set(self.data) - set(self.filters) - {api_settings.URL_FORMAT_OVERRIDE}:
             if LOOKUP_SEP not in param:
                 field, lookup = param, "exact"
             else:
@@ -67,7 +67,7 @@ class BaseFilterSet(filters.FilterSet):
 
 
 class BaseAPITestCase:
-    """Mixin base class for DRF API test cases.
+    """Mixin base class for DRF API test cases.+
 
     Combine with a real Django TestCase or DRF's APITestCase
     implementation in order to run the tests.
