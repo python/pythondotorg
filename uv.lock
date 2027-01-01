@@ -1457,15 +1457,15 @@ wheels = [
 
 [[package]]
 name = "panflute"
-version = "2.3.1"
+version = "3.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b7/91/b659923bea127e51bc1b279c3afb3724cae116893ddba7ae498a97496693/panflute-2.3.1.tar.gz", hash = "sha256:5f1bd02a34ef3982ee025ec5b58fb3a6eedfc31d994b8ae39d8dc9915a2d8f1f", size = 44829, upload-time = "2024-03-20T05:47:41.374Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/84/70/71e5ca6feaa6cc30fafafe8a55a841ef3c4bdf7144a643505329f559b96a/panflute-3.0.0.tar.gz", hash = "sha256:7933538a1744f434be2d88a6284ddcc653642aa2f4d1f8136a56f63dcb25af2a", size = 622368, upload-time = "2026-11-20T22:30:36.454Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bf/dd/49f5d0aa985c14218da8759ec4a93390b683c92fd9081d5b96383d48db6e/panflute-2.3.1-py3-none-any.whl", hash = "sha256:e44afd875b7b17ffebbbe58282849df06d9f1b20a45a2f933cd51bdcf4e89130", size = 36714, upload-time = "2024-03-20T05:47:38.375Z" },
+    { url = "https://files.pythonhosted.org/packages/50/0e/087ffaa8dcaa42b451900bd0889193467d12b4698c7c44264d193f41802e/panflute-3.0.0-py3-none-any.whl", hash = "sha256:b95d3c49ca79555b3fd3743e94ecd67967ddd8a0aeff3e48b45071081036816a", size = 46241, upload-time = "2026-11-20T22:30:35.115Z" },
 ]
 
 [[package]]
@@ -1865,7 +1865,7 @@ requires-dist = [
     { name = "markdown", specifier = "==3.11" },
     { name = "nh3", specifier = "==0.3.7" },
     { name = "num2words", specifier = "==0.5.14" },
-    { name = "panflute", specifier = "==2.3.1" },
+    { name = "panflute", specifier = "==3.0.0" },
     { name = "pillow", specifier = "==13.0.0" },
     { name = "psycopg2-binary", specifier = "==2.9.13" },
     { name = "pygments", specifier = ">=2.21.0,<3" },
