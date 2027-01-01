@@ -64,7 +64,7 @@ prod = [
     "boto3==1.43.106",
     "django-storages==1.14.6",
     "gunicorn==26.2.0",
-    "sentry-sdk[django]==2.71.0",
+    "sentry-sdk[django]==3.1.0",
     "whitenoise==6.12.0",
 ]
 
