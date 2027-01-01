@@ -798,7 +798,7 @@ wheels = [
 
 [[package]]
 name = "django-structlog"
-version = "10.1.0"
+version = "12.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "asgiref" },
@@ -806,9 +806,9 @@ dependencies = [
     { name = "django-ipware" },
     { name = "structlog" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6d/18/5826ed903a3ab7c9e21092a2519b477dba1ef48ab9dfee5e101c91ee2663/django_structlog-10.1.0.tar.gz", hash = "sha256:812f61dea873e559511f42c0f3a7cdc36d4472f6cc15460565a97e5cbe06a76d", size = 23303, upload-time = "2026-05-30T23:15:49.473Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/25/79/8ea13820772f59aaee5b8754c277a77bc9cbeca3624992e84998540d2db1/django_structlog-12.0.0.tar.gz", hash = "sha256:560553d1240fbdc96a1e944ba26fed786fd203c2cdf69f5b2dcea92f727a0c3a", size = 25572, upload-time = "2026-12-15T01:13:28.274Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/04/96/c635a5b295246f9dd73098986694b2011968a502d5221261a1b0f439586b/django_structlog-10.1.0-py3-none-any.whl", hash = "sha256:450842bfb03887fc14469570769e515d22ea67d753848a25cdbd05405382c090", size = 18461, upload-time = "2026-05-30T23:15:48.118Z" },
+    { url = "https://files.pythonhosted.org/packages/c1/68/00d474f67456534b18f592f1a9461ee9195626c5d8fa3ca3276a71299d86/django_structlog-12.0.0-py3-none-any.whl", hash = "sha256:48b4aa3507c3170594580b2d6b8f8a7b10ec98019f5378382de23481445ce642", size = 21264, upload-time = "2026-12-15T01:13:26.8Z" },
 ]
 
 [package.optional-dependencies]
@@ -1849,7 +1849,7 @@ requires-dist = [
     { name = "django-polymorphic", specifier = "==4.11.7" },
     { name = "django-sitetree", specifier = "==1.18.1" },
     { name = "django-storages", marker = "extra == 'prod'", specifier = "==1.14.6" },
-    { name = "django-structlog", extras = ["celery"], specifier = "==10.1.0" },
+    { name = "django-structlog", extras = ["celery"], specifier = "==12.0.0" },
     { name = "django-tastypie", specifier = "==0.15.1" },
     { name = "django-translation-aliases", specifier = "==0.1.0" },
     { name = "django-waffle", specifier = "==5.0.0" },
