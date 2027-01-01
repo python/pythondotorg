@@ -63,7 +63,7 @@ dependencies = [
 prod = [
     "boto3==1.43.106",
     "django-storages==1.14.6",
-    "gunicorn==26.2.0",
+    "gunicorn==27.0.1",
     "sentry-sdk[django]==2.71.0",
     "whitenoise==6.12.0",
 ]
